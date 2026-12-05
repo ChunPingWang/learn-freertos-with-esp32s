@@ -7,6 +7,13 @@
 - `xTaskCreate()`：建立 Task
 - `vTaskDelay()` + `pdMS_TO_TICKS()`：讓 Task 休息、不佔 CPU
 
+## 🔌 接線圖
+**不需要任何外接零件**，只要用 USB 把開發板接上電腦即可（供電 + 燒錄 + 看 log）。
+
+```
+   ESP32-S3 開發板 ──[USB]── 電腦
+```
+
 ## ▶️ 編譯與執行
 ```bash
 idf.py set-target esp32s3      # ESP32-S2 請改成 esp32s2

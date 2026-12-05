@@ -7,6 +7,13 @@
 - `xTimerCreate()`：`pdTRUE` = 週期性 auto-reload；`pdFALSE` = 單次 one-shot
 - `xTimerStart()`
 
+## 🔌 接線圖
+**不需要任何外接零件**，只用 USB 接上電腦看 log 即可。
+
+```
+   ESP32-S3 開發板 ──[USB]── 電腦
+```
+
 ## 🖥️ 預期輸出
 ```
 I (305) TIMER: 計時器已啟動：心跳每 2 秒，單次計時 5 秒後觸發一次

@@ -8,6 +8,13 @@
 - `xEventGroupSetBits()`：某事件達成時點亮對應 bit
 - `xEventGroupWaitBits()`：一次等待多個 bit，可選 AND / OR
 
+## 🔌 接線圖
+**不需要任何外接零件**，只用 USB 接上電腦看 log 即可（Wi-Fi/感測器皆以模擬呈現）。
+
+```
+   ESP32-S3 開發板 ──[USB]── 電腦
+```
+
 ## 🖥️ 預期輸出
 ```
 I (305) EVTGRP: [上傳] 等待 Wi-Fi 連線 且 感測器就緒 ...

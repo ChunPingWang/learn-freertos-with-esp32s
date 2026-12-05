@@ -7,6 +7,13 @@
 - `xSemaphoreCreateMutex()`
 - `xSemaphoreTake()` / `xSemaphoreGive()`
 
+## 🔌 接線圖
+**不需要任何外接零件**，只用 USB 接上電腦看 log 即可（共享「匯流排」以 console 輸出模擬）。
+
+```
+   ESP32-S3 開發板 ──[USB]── 電腦
+```
+
 ## 🖥️ 預期輸出（有 Mutex：完整不交錯）
 ```
 I (325) MUTEX: >> Task-A 取得匯流排，開始傳輸 value=0

@@ -7,6 +7,13 @@
 - `xTaskNotify()` / `xTaskNotifyWait()`（可帶一個 32-bit 值）
 - `xTaskNotifyGive()` / `ulTaskNotifyTake()`（當輕量 semaphore 用）
 
+## 🔌 接線圖
+**不需要任何外接零件**，只用 USB 接上電腦看 log 即可。
+
+```
+   ESP32-S3 開發板 ──[USB]── 電腦
+```
+
 ## 🖥️ 預期輸出
 ```
 I (1305) NOTIFY: [發送] 已通知 worker，value=100
