@@ -1,0 +1,19 @@
+# ESP-IDF build 產物
+build/
+sdkconfig
+sdkconfig.old
+sdkconfig.*.old
+
+# 編輯器/系統
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+
+# ESP-IDF 元件管理
+managed_components/
+dependencies.lock
