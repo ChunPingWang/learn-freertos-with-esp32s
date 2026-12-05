@@ -6,7 +6,7 @@
 
 ---
 
-## 📖 開始之前：三個基本問題
+## 📖 開始之前：四個基本問題
 
 ### Q1. 什麼是 RTOS（即時作業系統）？
 
@@ -42,9 +42,20 @@ RTOS 的核心能力就是前面提到的：把程式拆成多個 **Task**，由
 - **AWS 額外推出 FreeRTOS LTS 長期支援版** 與一組雲端連線函式庫（稱為 **FreeRTOS 的 IoT libraries**，如 MQTT、OTA、裝置連 AWS IoT Core 的套件），方便想把裝置接上 AWS 雲的人使用——**但這些是「選配」，不用就不會被綁定。**
 
 > 總結：
-> - FreeRTOS **核心** = 免費開源的即時作業系統，誰都能用（ESP32 用的就是它）。
+> - FreeRTOS **核心** = 免費開源的即時作業系統，誰都能用，任何晶片、任何雲（或完全不上雲）都可以。
 > - **AWS** = 2017 年起的擁有者與維護者，另外提供「想上 AWS 雲」時才需要的選配函式庫。
 > - 在本教學中，我們 **只用 FreeRTOS 核心本身**，完全不碰 AWS 雲服務，所以可以放心學習。
+
+### Q4. 所以 FreeRTOS 一定要搭配 AWS 或 ESP32 嗎？
+
+**不用。** 本教學選 ESP32-S 只是因為開發板便宜、好買、ESP-IDF 已內建 FreeRTOS，適合入門；FreeRTOS 本身 **不綁任何雲端、也不綁任何晶片**，是一個彈性很大的架構：
+
+- **不綁晶片**：官方支援 40 種以上的處理器架構（ARM Cortex-M / Cortex-A / Cortex-R、RISC-V、Xtensa、AVR、PIC32、MSP430…）。STM32、NXP、Microchip、TI、Renesas、Raspberry Pi Pico 等平台的官方 SDK 都有提供 FreeRTOS，甚至能在 PC 上用 Linux / Windows 模擬埠或 QEMU 執行，不需要任何硬體。
+- **不綁雲端**：核心完全不需要網路。要連網時，可以接 AWS，也可以接 Azure、Google Cloud、自架的 MQTT Broker 或私有伺服器——像 coreMQTT 這類函式庫本身就是標準協定實作，不限定對象。
+- **可裁剪、可擴充**：透過 `FreeRTOSConfig.h` 決定要開哪些功能，小到幾 KB RAM 的 8-bit MCU，大到多核心（SMP）處理器都能用；需要 TCP/IP、檔案系統、命令列等功能時，再按需求加上對應元件即可。
+- **可走向高可靠度產品**：除了 MIT 授權的開源版，還有帶商業授權與支援的 OpenRTOS、通過功能安全認證的 SAFERTOS 等衍生版本，API 觀念相通，學到的東西可以一路帶到車用、醫療、工控等領域。
+
+> 重點：你在這份教學學到的 **Task、Queue、Semaphore、Mutex、Timer 等觀念與 API，換到其他晶片幾乎可以原封不動沿用**。會因平台而異的主要是「周邊驅動」與「建置工具」（例如 ESP-IDF 的 `app_main()`、雙核心相關的 `xTaskCreatePinnedToCore()` 是 Espressif 的擴充），核心觀念是通用的。
 
 ---
 
