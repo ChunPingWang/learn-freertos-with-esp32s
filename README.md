@@ -64,7 +64,7 @@ RTOS 的核心能力就是前面提到的：把程式拆成多個 **Task**，由
 | 章節 | 主題 | 你會學到 |
 |------|------|----------|
 | [1. 為什麼需要 FreeRTOS？](#1-為什麼需要-freertos) | 觀念 | 沒有 RTOS 的痛點、RTOS 解決什麼 |
-| [2. ESP32-S 與 FreeRTOS 的關係](#2-esp32-s-與-freertos-的關係) | 觀念 | ESP-IDF、雙核心、為何 FreeRTOS 內建 |
+| [2. ESP32-S 與 FreeRTOS 的關係](#2-esp32-s-與-freertos-的關係) | 觀念 | ESP-IDF、雙核心、為何 FreeRTOS 內建、換平台時的差異 |
 | [3. 開發環境建置](#3-開發環境建置) | 實作 | 安裝 ESP-IDF、建立專案、燒錄、看 log |
 | [4. 核心觀念速成](#4-核心觀念速成) | 觀念 | Task、排程器、優先權、堆疊、狀態 |
 | [5. 範例導覽（9 個情境）](#5-範例導覽9-個情境) | 實作 | 從 Hello Task 到完整感測器專案 |
@@ -130,7 +130,7 @@ void app_main(void) {
 
 ### 2-2 FreeRTOS 是「內建」的
 
-和一般 MCU 需要自己移植 FreeRTOS 不同，**ESP-IDF 本身就是建構在 FreeRTOS 之上**。你寫的 `app_main()` 其實已經是一個 FreeRTOS Task 了！
+在多數 MCU 平台上，FreeRTOS 是「選用元件」——你要自己把它加進專案、在 `main()` 裡建立 Task 再呼叫 `vTaskStartScheduler()` 啟動排程器。ESP32 則不同：**ESP-IDF 本身就是建構在 FreeRTOS 之上**，排程器在開機時就已啟動，你寫的 `app_main()` 其實已經是一個 FreeRTOS Task 了！
 
 Espressif 使用的是修改版的 FreeRTOS（稱為 **ESP-IDF FreeRTOS**），主要差異是支援 **SMP（對稱多處理）**，能把 Task 分配到兩個核心（Core 0 / Core 1）。
 
@@ -145,6 +145,24 @@ Espressif 使用的是修改版的 FreeRTOS（稱為 **ESP-IDF FreeRTOS**），�
 | 適合 | 快速原型 | 學 RTOS、正式產品 |
 
 > 若你習慣 Arduino，也完全可以把範例中 `app_main()` 的內容搬進 Arduino 的 `setup()`，因為 Arduino-ESP32 底層同樣是 FreeRTOS。本教學選用 ESP-IDF 是為了讓你看清楚 RTOS 的全貌。
+
+### 2-4 FreeRTOS 並不綁定 ESP32
+
+這一章談的是「ESP32 怎麼用 FreeRTOS」，但反過來並不成立：**FreeRTOS 不需要 ESP32**。它同樣跑在 STM32、NXP、Microchip、TI、Renesas、Raspberry Pi Pico、各家 RISC-V 晶片上，甚至能在 PC 上用模擬埠或 QEMU 執行。ESP32 只是本教學選用的載具。
+
+換到其他平台時，哪些能直接沿用、哪些要調整：
+
+| 項目 | 在 ESP-IDF 上 | 在其他平台（原版 FreeRTOS）上 |
+|---|---|---|
+| Task / Queue / Semaphore / Mutex / Event Group / Notification / Timer 的 API | 標準 API | **完全相同，直接沿用** |
+| 程式進入點 | `app_main()`（已是一個 Task） | `main()`，自行建立 Task 後呼叫 `vTaskStartScheduler()` |
+| 核心設定 | `idf.py menuconfig` | 直接編輯 `FreeRTOSConfig.h` |
+| 堆疊大小單位 | **位元組（byte）** | **字組（word）**，32-bit MCU 上 1 word = 4 bytes |
+| 指定核心 | `xTaskCreatePinnedToCore()`（Espressif 擴充） | 單核心不需要；原版 SMP 用 `xTaskCreateAffinitySet()` |
+| 記憶體配置 | ESP-IDF 自己的 heap 實作 | 從 `heap_1` ~ `heap_5` 中選一種 |
+| 周邊驅動與 log | `driver/gpio.h`、`ESP_LOGI()` 等 | 各家原廠的 HAL / SDK |
+
+> 📌 也就是說，本教學範例裡 **與 FreeRTOS 有關的邏輯可以原封不動帶走**，需要改寫的只有進入點、周邊驅動與建置方式。特別留意 **堆疊大小的單位差異**——把 ESP-IDF 的數值直接搬到其他平台，實際配置的記憶體會變成 4 倍。
 
 ---
 
